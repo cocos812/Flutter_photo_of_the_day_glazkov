@@ -12,7 +12,11 @@ class PhotoPage extends StatefulWidget {
   State<PhotoPage> createState() =>
       _PhotoPageState();
 }
-
+final List<String> _localPhotos = [
+  'assets/images/photo1.jpg',
+  'assets/images/photo2.jpg',
+  'assets/images/photo3.jpg',
+];
 class _PhotoPageState extends State<PhotoPage> {
   String? _imageUrl;
   bool _isLoading = false;
@@ -27,23 +31,15 @@ class _PhotoPageState extends State<PhotoPage> {
     });
 
     try {
-      String url;
-      http.Response response;
-
-      if (_animalType == PhotoType.dog) {
-        url = '';
-        response = await http.get(Uri.parse(url));
-        Map<String, dynamic> data = jsonDecode(
-          response.body,
-        );
-        _imageUrl = data['message'];
-      } else {
-        final random =
-            DateTime.now().millisecondsSinceEpoch;
-        _imageUrl = '';
-      }
+  // Имитируем сетевую задержку (чтобы был красивый loading)
+  await Future.delayed(const Duration(seconds: 2));
+  // Рандомно выбираем фото
+  final randomIndex =
+      DateTime.now().millisecondsSinceEpoch %
+          _localPhotos.length;
+         _imageUrl = _localPhotos[randomIndex];
     } catch (e) {
-      _errorMessage = 'Не удалось загрузить фото.\nПроверьте подключение к интернету.';
+       _errorMessage = 'Ошибка загрузки фото';
     }
 
     setState(() {
@@ -189,4 +185,5 @@ class _PhotoPageState extends State<PhotoPage> {
       ),
     );
   }
+
 }

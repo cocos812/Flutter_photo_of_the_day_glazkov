@@ -1,17 +1,33 @@
-# photo_of_the_day_glazkov
+# Лабораторная работа №8. Асинхронность в Dart и Flutter.
+*Изучаем концепцию асинхронного программирования*
+## 2. Информация об авторе
+**ФИО:** *Глазков Александр*  
+**Группа:** *ИСП-242*
 
-A new Flutter project.
+## 3. Стек и версии
+**Dart:** 3.13.3  
+**Flutter:** 3.47.4  
+**платформа:** Windows  
+**Пакет:** http
+## 4. Скриншот
+![Скриншот](img/step2_glazkov.png)
 
-## Getting Started
+## 5. Как запустить
+1. `git clone <url>`
+2. `cd photo_of_the_day`
+3. `flutter pub get`
+4. `flutter run -d chrome`
 
-This project is a starting point for a Flutter application.
 
-A few resources to get you started if this is your first Flutter project:
+##  Что изучили
+* **Асинхронность в Dart**: `Future`, `async/await`.
+* **Сеть и API**: HTTP-запросы (`http`), парсинг JSON (`jsonDecode`), `try/catch`.
+* **UI**: Управление состояниями через `setState()`.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+##  Ответы на вопросы
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+1. **`Future<T>`** — объект-обещание вернуть значение типа `T` позже. Работает асинхронно, не блокируя код.
+2. **`await`** приостанавливает только текущую функцию. Поток (Event Loop) не блокируется, UI не зависает.
+3. **Два `setState()`**: первый — включает загрузку и сбрасывает старое, второй — выключает её и показывает результат (фото/ошибку).
+4. **`onPressed`**: передается ссылка на функцию (callback). Скобки `_fetchPhoto()` вызовут её сразу при отрисовке `build`, что приведет к ошибке.
+5. **`Image.network()`** грузит из интернета по URL, **`Image.asset()`** — локальный файл из проекта (без сети).
